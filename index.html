@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>方块高校联盟 · MC高校联盟招聘站</title>
+<meta name="description" content="方块高校联盟（Minecraft University Alliance）—— 联结全国高校玩家的非官方社区。加入我们：建筑 / 红石 / 插件开发 / 服务器运营 / 美术 / 宣传，六大部门火热招新中。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%237c5a35'/%3E%3Crect width='16' height='5' fill='%236fb23f'/%3E%3Crect y='5' width='16' height='2' fill='%23569a2e'/%3E%3Crect x='4' y='2' width='3' height='2' fill='%238fce54'/%3E%3Crect x='10' y='1' width='3' height='2' fill='%238fce54'/%3E%3Crect x='2' y='9' width='3' height='2' fill='%234e3a22'/%3E%3Crect x='10' y='11' width='4' height='3' fill='%234e3a22'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=ZCOOL+QingKe+HuangYou&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ======== 顶部服务器状态条 ======== -->
+<div class="server-bar" id="server-bar">
+  <div class="container server-bar-inner">
+    <span class="srv-dot"></span>
+    <span class="srv-text">主服务器 <b>在线</b></span>
+    <span class="srv-sep">◆</span>
+    <span class="srv-text mono">1.20.1 · 互通版</span>
+    <span class="srv-sep">◆</span>
+    <span class="srv-text">在线 <b class="gold" id="online-count">356</b> / 500</span>
+    <span class="srv-push"></span>
+    <span class="srv-text mono">play.mc-university.cn</span>
+  </div>
+</div>
+
+<!-- ======== 导航 ======== -->
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="#home">
+      <span class="brand-block" aria-hidden="true"></span>
+      <span class="brand-name">方块高校联盟</span>
+      <span class="brand-sub mono">MUA</span>
+    </a>
+    <nav class="nav-links" id="nav-links">
+      <a href="#home" class="nav-link is-active">首页</a>
+      <a href="#about" class="nav-link">关于联盟</a>
+      <a href="#positions" class="nav-link">招募职位</a>
+      <a href="#schools" class="nav-link">联盟高校</a>
+      <a href="#events" class="nav-link">活动日程</a>
+      <a href="#join" class="nav-link">加入我们</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="#join" class="mc-btn mc-btn--gold nav-cta">立即加入</a>
+      <button class="nav-burger" id="nav-burger" aria-label="打开菜单" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ======== HERO ======== -->
+  <section class="hero" id="home">
+    <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <p class="hero-eyebrow mono reveal" style="--d:.05s">
+          <span class="eyebrow-badge">第 5 届招新</span> &nbsp;SEASON 2025 · AUTUMN
+        </p>
+        <h1 class="hero-title reveal" style="--d:.15s" id="hero-title">
+          <span class="char c1">方</span><span class="char c2">块</span><span class="char c3">高</span><span class="char c4">校</span><span class="char c5">联</span><span class="char c6">盟</span>
+        </h1>
+        <p class="hero-sub-cn reveal" style="--d:.28s">以方块为媒，联结全国高校玩家</p>
+        <p class="hero-sub-en mono reveal" style="--d:.38s">MINECRAFT UNIVERSITY ALLIANCE</p>
+        <p class="hero-desc reveal" style="--d:.48s">
+          我们是一群来自全国高校的 Minecraft 玩家 —— 建过城、炸过服、写过插件、办过联赛。
+          现在，我们想邀请你一起，把服务器变成更大的世界。
+        </p>
+        <div class="hero-actions reveal" style="--d:.6s">
+          <a href="#join" class="mc-btn mc-btn--green mc-btn--lg">加入我们 <span class="btn-arrow">▶</span></a>
+          <a href="#positions" class="mc-btn mc-btn--stone mc-btn--lg">查看职位</a>
+        </div>
+        <div class="hero-tags reveal" style="--d:.72s">
+          <span class="tag"># 建筑</span>
+          <span class="tag"># 红石</span>
+          <span class="tag"># 插件开发</span>
+          <span class="tag"># 高校联赛</span>
+        </div>
+      </div>
+
+      <!-- 3D 体素场景 -->
+      <div class="hero-scene reveal" style="--d:.5s" aria-hidden="true">
+        <div class="voxel-stage" id="voxel-stage">
+          <div class="cube c-grass" data-size="120">
+            <div class="face f-top"></div><div class="face f-bottom"></div>
+            <div class="face f-front"></div><div class="face f-back"></div>
+            <div class="face f-left"></div><div class="face f-right"></div>
+          </div>
+          <div class="cube c-dirt" data-size="120">
+            <div class="face f-top"></div><div class="face f-bottom"></div>
+            <div class="face f-front"></div><div class="face f-back"></div>
+            <div class="face f-left"></div><div class="face f-right"></div>
+          </div>
+          <div class="cube c-stone" data-size="120">
+            <div class="face f-top"></div><div class="face f-bottom"></div>
+            <div class="face f-front"></div><div class="face f-back"></div>
+            <div class="face f-left"></div><div class="face f-right"></div>
+          </div>
+          <div class="cube c-gold float-a" data-size="54">
+            <div class="face f-top"></div><div class="face f-bottom"></div>
+            <div class="face f-front"></div><div class="face f-back"></div>
+            <div class="face f-left"></div><div class="face f-right"></div>
+          </div>
+          <div class="cube c-water float-b" data-size="40">
+            <div class="face f-top"></div><div class="face f-bottom"></div>
+            <div class="face f-front"></div><div class="face f-back"></div>
+            <div class="face f-left"></div><div class="face f-right"></div>
+          </div>
+          <div class="cube c-tnt float-c" data-size="46">
+            <div class="face f-top"></div><div class="face f-bottom"></div>
+            <div class="face f-front"></div><div class="face f-back"></div>
+            <div class="face f-left"></div><div class="face f-right"></div>
+          </div>
+          <div class="scene-shadow"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 草地分隔条 -->
+    <div class="terrain-strip" aria-hidden="true">
+      <div class="grass-band"></div>
+      <div class="dirt-band"></div>
+    </div>
+  </section>
+
+  <!-- ======== 滚动公告 ======== -->
+  <div class="ticker" aria-label="公告">
+    <div class="ticker-track" id="ticker-track">
+      <span class="tk-item">⚡ 2025 秋季招新火热进行中 —— 截止 2025.08.10</span>
+      <span class="tk-item">🎮 主服务器已升级至 1.20.1，Java / 基岩互通</span>
+      <span class="tk-item">🏆 第七届高校建筑大赛 6 月 15 日开赛，主题「未来城市」</span>
+      <span class="tk-item">🎁 新成员礼包：限量皮肤 + 联盟称号 + 新手村房产</span>
+      <span class="tk-item">🌐 跨校生存联机夜 · 第五赛季 7 月 5 日开启</span>
+    </div>
+  </div>
+
+  <!-- ======== 关于联盟 ======== -->
+  <section class="section section--about" id="about">
+    <div class="container">
+      <header class="sec-head reveal">
+        <p class="sec-kicker mono">ABOUT US</p>
+        <h2 class="sec-title">关于<span class="t-gold">联盟</span></h2>
+        <p class="sec-desc">自 2021 年建盟以来，我们从 5 所高校的小联机群，成长为覆盖全国的大型高校玩家社区。</p>
+      </header>
+
+      <div class="stats-grid reveal" style="--d:.1s">
+        <div class="stat">
+          <span class="stat-num mono" data-count="128">0</span>
+          <span class="stat-label">成员高校</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num mono" data-count="8600">0</span><span class="stat-plus mono">+</span>
+          <span class="stat-label">注册成员</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num mono" data-count="62">0</span>
+          <span class="stat-label">场联赛赛事</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num mono" data-count="24">0</span>
+          <span class="stat-label">个常驻服务器</span>
+        </div>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature reveal" style="--d:.05s">
+          <div class="feature-icon ic-cube" aria-hidden="true"><span class="ic-grass"></span></div>
+          <h3>跨校联动</h3>
+          <p>联盟内高校社团共建共享主世界，互派建筑队、联合办服，学分制社团认证支持。</p>
+        </article>
+        <article class="feature reveal" style="--d:.15s">
+          <div class="feature-icon ic-cube" aria-hidden="true"><span class="ic-gold"></span></div>
+          <h3>赛事体系</h3>
+          <p>建筑赛、红石挑战赛、PVP 高校杯、生存联赛四季不断，积分与奖杯全年滚动。</p>
+        </article>
+        <article class="feature reveal" style="--d:.25s">
+          <div class="feature-icon ic-cube" aria-hidden="true"><span class="ic-redstone"></span></div>
+          <h3>技术底盘</h3>
+          <p>自研插件集群、分布式存档与反作弊网关，24 台服务器由各校技术组共同维护。</p>
+        </article>
+        <article class="feature reveal" style="--d:.35s">
+          <div class="feature-icon ic-cube" aria-hidden="true"><span class="ic-book"></span></div>
+          <h3>社团孵化</h3>
+          <p>为初创高校 MC 社团提供开服教程、活动模板与招新素材，一学期从 0 到 100 人。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 石砖分隔 -->
+  <div class="divider divider--stone" aria-hidden="true"><span class="dv-ornament"></span></div>
+
+  <!-- ======== 招募职位 ======== -->
+  <section class="section section--positions" id="positions">
+    <div class="container">
+      <header class="sec-head reveal">
+        <p class="sec-kicker mono">JOIN THE TEAM</p>
+        <h2 class="sec-title">招募<span class="t-gold">职位</span></h2>
+        <p class="sec-desc">八大部门，总有一个坑位适合你。所有职位均接受「跨校远程协作」，无需到校。</p>
+      </header>
+
+      <div class="pos-grid">
+        <!-- 职位卡片由 JS 从 data 渲染，保证表单职位与卡片一致 -->
+      </div>
+      <p class="pos-footnote reveal">
+        <span class="fn-icon" aria-hidden="true">⛏</span>
+        未找到合适的职位？提交「自由申请」，我们每周五统一评估。
+      </p>
+    </div>
+  </section>
+
+  <!-- 泥土分隔 -->
+  <div class="divider divider--dirt" aria-hidden="true"></div>
+
+  <!-- ======== 联盟高校 ======== -->
+  <section class="section section--schools" id="schools">
+    <div class="container">
+      <header class="sec-head reveal">
+        <p class="sec-kicker mono">MEMBER UNIVERSITIES</p>
+        <h2 class="sec-title">联盟<span class="t-gold">高校</span></h2>
+        <p class="sec-desc">以下高校社团已加入联盟（部分名单）。你的学校还不在这里？来创建第一个分会！</p>
+      </header>
+
+      <div class="school-grid" id="school-grid"><!-- JS 渲染 --></div>
+
+      <div class="school-cta reveal">
+        <p class="school-cta-text">想把自己的学校也「点亮」成联盟方块？</p>
+        <a href="#join" class="mc-btn mc-btn--stone">申请建会</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== 活动日程 ======== -->
+  <section class="section section--events" id="events">
+    <div class="container">
+      <header class="sec-head reveal">
+        <p class="sec-kicker mono">SEASON CALENDAR</p>
+        <h2 class="sec-title">活动<span class="t-gold">日程</span></h2>
+        <p class="sec-desc">2025 秋季赛季 · 从招新到颁奖，一整个学期的精彩。</p>
+      </header>
+
+      <div class="timeline">
+        <div class="tl-item reveal" style="--d:.05s">
+          <div class="tl-date mono"><span class="tl-d">06</span><span class="tl-sep">·</span><span class="tl-d">01</span></div>
+          <div class="tl-body">
+            <h3>秋季招新正式开启</h3>
+            <p>线上报名通道开放，八大部门同步接收申请；联盟服开放「招新服」供新人体验。</p>
+            <span class="tl-tag">招募</span>
+          </div>
+        </div>
+        <div class="tl-item reveal" style="--d:.15s">
+          <div class="tl-date mono"><span class="tl-d">06</span><span class="tl-sep">·</span><span class="tl-d">15</span></div>
+          <div class="tl-body">
+            <h3>第七届高校建筑大赛</h3>
+            <p>主题「未来城市」，以高校为单位组队，评委由三所高校建筑系学长学姐担任。</p>
+            <span class="tl-tag">建筑</span>
+          </div>
+        </div>
+        <div class="tl-item reveal" style="--d:.25s">
+          <div class="tl-date mono"><span class="tl-d">07</span><span class="tl-sep">·</span><span class="tl-d">05</span></div>
+          <div class="tl-body">
+            <h3>跨校生存联机夜 · 第五赛季</h3>
+            <p>24 小时不间断生存接力，各校队伍按轮次上岛，最终角逐「生存之王」。</p>
+            <span class="tl-tag">生存</span>
+          </div>
+        </div>
+        <div class="tl-item reveal" style="--d:.35s">
+          <div class="tl-date mono"><span class="tl-d">07</span><span class="tl-sep">·</span><span class="tl-d">20</span></div>
+          <div class="tl-body">
+            <h3>红石挑战赛 · 限时机关</h3>
+            <p>3 小时限时命题，用红石解决「自动熔炉」与「密道门」，直播评审。</p>
+            <span class="tl-tag">红石</span>
+          </div>
+        </div>
+        <div class="tl-item reveal" style="--d:.45s">
+          <div class="tl-date mono"><span class="tl-d">08</span><span class="tl-sep">·</span><span class="tl-d">10</span></div>
+          <div class="tl-body">
+            <h3>新生引导周 · 新手村开服</h3>
+            <p>为新成员准备的新手村：导师一对一、限时双倍经验、专属新人任务链。</p>
+            <span class="tl-tag">迎新</span>
+          </div>
+        </div>
+        <div class="tl-item reveal" style="--d:.55s">
+          <div class="tl-date mono"><span class="tl-d">08</span><span class="tl-sep">·</span><span class="tl-d">30</span></div>
+          <div class="tl-body">
+            <h3>年度颁奖典礼 &amp; 欢迎会</h3>
+            <p>颁出年度建筑奖、红石奖、最佳新人奖；新老成员大合影，彩蛋：全服烟花。</p>
+            <span class="tl-tag">庆典</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== 加入我们 ======== -->
+  <section class="section section--join" id="join">
+    <div class="container">
+      <header class="sec-head reveal">
+        <p class="sec-kicker mono">HOW TO JOIN</p>
+        <h2 class="sec-title">加入<span class="t-gold">我们</span></h2>
+      </header>
+
+      <!-- 合成表风格步骤 -->
+      <div class="recipe reveal">
+        <div class="recipe-item">
+          <div class="recipe-slot"><span class="slot-glyph">✉</span></div>
+          <p class="recipe-num mono">STEP 1</p>
+          <h4>提交申请</h4>
+          <p class="recipe-desc">填写右侧表单，附上作品链接更佳</p>
+        </div>
+        <div class="recipe-arrow mono">▶</div>
+        <div class="recipe-item">
+          <div class="recipe-slot"><span class="slot-glyph">🎙</span></div>
+          <p class="recipe-num mono">STEP 2</p>
+          <h4>部门面试</h4>
+          <p class="recipe-desc">语音或游戏内试玩，聊聊你的想法</p>
+        </div>
+        <div class="recipe-arrow mono">▶</div>
+        <div class="recipe-item">
+          <div class="recipe-slot"><span class="slot-glyph">⏳</span></div>
+          <p class="recipe-num mono">STEP 3</p>
+          <h4>两周见习</h4>
+          <p class="recipe-desc">跟组做第一个小任务，熟悉流程</p>
+        </div>
+        <div class="recipe-arrow mono">▶</div>
+        <div class="recipe-item">
+          <div class="recipe-slot"><span class="slot-glyph">🏅</span></div>
+          <p class="recipe-num mono">STEP 4</p>
+          <h4>正式加入</h4>
+          <p class="recipe-desc">领取成员牌，解锁新人礼包</p>
+        </div>
+      </div>
+
+      <!-- 申请表单 -->
+      <div class="apply-wrap reveal" style="--d:.1s">
+        <div class="apply-panel">
+          <div class="apply-panel-head">
+            <h3 class="apply-title">招新申请表</h3>
+            <p class="apply-sub mono">APPLICATION FORM · 2025</p>
+          </div>
+          <form id="apply-form" novalidate>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="f-name">游戏昵称 / 姓名 <em>*</em></label>
+                <input type="text" id="f-name" name="name" placeholder="例如：Steve_同学" required autocomplete="nickname">
+              </div>
+              <div class="form-field">
+                <label for="f-school">所在高校 <em>*</em></label>
+                <input type="text" id="f-school" name="school" list="school-list" placeholder="学校全称" required>
+                <datalist id="school-list"></datalist>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="f-contact">QQ / 微信 <em>*</em></label>
+                <input type="text" id="f-contact" name="contact" placeholder="用于面试联系" required>
+              </div>
+              <div class="form-field">
+                <label for="f-position">意向职位 <em>*</em></label>
+                <select id="f-position" name="position" required></select>
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="f-link">作品 / 履历链接</label>
+              <input type="url" id="f-link" name="link" placeholder="B站视频 / GitHub / 网盘作品集（选填）">
+            </div>
+            <div class="form-field">
+              <label for="f-intro">一句话自我介绍 <em>*</em></label>
+              <textarea id="f-intro" name="intro" rows="3" maxlength="200" placeholder="玩了几年 MC？擅长什么？想加入的原因？" required></textarea>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="mc-btn mc-btn--green mc-btn--lg apply-submit">⛏ 提交申请</button>
+              <p class="form-hint mono">提交后 3 个工作日内由部门负责人联系你</p>
+            </div>
+            <p class="form-error" id="form-error" role="alert"></p>
+          </form>
+        </div>
+        <aside class="apply-side">
+          <div class="apply-card">
+            <h4 class="apply-card-title mono">常见问题</h4>
+            <details class="faq">
+              <summary>不是高校学生可以加入吗？</summary>
+              <p>可以。我们设有「荣誉成员」通道，非在校生可参与技术组与赛事裁判工作。</p>
+            </details>
+            <details class="faq">
+              <summary>零基础能加入吗？</summary>
+              <p>建筑、宣传等部门设有「新人养成计划」，只要热情在线，我们从零教起。</p>
+            </details>
+            <details class="faq">
+              <summary>加入需要交费吗？</summary>
+              <p>完全免费。服务器费用由联盟赞助与企业合作共同承担，成员自愿捐助。</p>
+            </details>
+            <details class="faq">
+              <summary>申请后多久有回复？</summary>
+              <p>3 个工作日内，部门负责人会通过你留的联系方式联系你。</p>
+            </details>
+          </div>
+          <div class="apply-card apply-card--gold">
+            <h4 class="apply-card-title mono">加入联盟交流群</h4>
+            <p class="apply-card-text">QQ 群：<b class="gold">8842-0011</b></p>
+            <p class="apply-card-text">B 站：<b class="gold">@方块高校联盟</b></p>
+            <p class="apply-card-text small">加群备注「学校 + 游戏昵称」</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ======== 页脚 ======== -->
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="footer-col footer-brand">
+      <div class="brand">
+        <span class="brand-block" aria-hidden="true"></span>
+        <span class="brand-name">方块高校联盟</span>
+      </div>
+      <p>以方块为媒，联结全国高校玩家。<br>建过城、炸过服、写过插件、办过联赛 —— 欢迎加入我们的世界。</p>
+      <p class="footer-ip mono">play.mc-university.cn</p>
+    </div>
+    <div class="footer-col">
+      <h5>快速导航</h5>
+      <a href="#about">关于联盟</a>
+      <a href="#positions">招募职位</a>
+      <a href="#schools">联盟高校</a>
+      <a href="#events">活动日程</a>
+    </div>
+    <div class="footer-col">
+      <h5>联系我们</h5>
+      <a href="mailto:join@mc-university.cn">join@mc-university.cn</a>
+      <a href="#join">招新报名</a>
+      <a href="#join">申请建会</a>
+    </div>
+    <div class="footer-col">
+      <h5>关注我们</h5>
+      <a href="#" rel="noopener">Bilibili · @方块高校联盟</a>
+      <a href="#" rel="noopener">QQ 群 · 88420011</a>
+      <a href="#" rel="noopener">Discord</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container footer-bottom-inner">
+      <p>© <span id="year">2025</span> 方块高校联盟 · 非官方粉丝社区</p>
+      <p class="mono footer-disclaimer">本站为爱好者自发建设的非官方项目，与 Mojang Studios 及 Microsoft 无关 · Minecraft 是 Mojang AB 的商标</p>
+    </div>
+  </div>
+</footer>
+
+<!-- 成就弹窗 -->
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>
+  <div class="toast-icon">🏆</div>
+  <div class="toast-text">
+    <p class="toast-title mono">成就达成！</p>
+    <p class="toast-sub" id="toast-sub">申请已提交，请留意联系</p>
+  </div>
+</div>
+
+<!-- 返回顶部 -->
+<button class="to-top" id="to-top" aria-label="返回顶部">▲</button>
+
+<script src="js/main.js"></script>
+</body>
+</html>
